@@ -41,7 +41,7 @@ function MainLayout(props) {
                         ? "bg-primary text-white font-bold"
                         : "hover:bg-special-bg3"
                     }`
-                  }
+                }
                 >
                   <div className="mx-auto sm:mx-0">{item.icon}</div>
                   <div className="ms-3 hidden sm:block">{item.name}</div>
