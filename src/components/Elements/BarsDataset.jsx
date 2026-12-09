@@ -1,4 +1,6 @@
 import { BarChart } from "@mui/x-charts/BarChart";
+import * as React from "react";
+import { ThemeContext } from "../../context/ThemeContext";
 
 const chartSetting = {
   height: 300,
@@ -26,7 +28,10 @@ export function valueFormatter(value) {
 
 export default function BarsDataset(props) {
   const { dataset } = props;
-
+  const { theme } = React.useContext(ThemeContext);
+  const expensesSeries = dataset.series.map((item) =>
+    item.dataKey === "amountLastWeek" ? { ...item, color: theme.color } : item,
+  );
   return (
     <BarChart
       dataset={dataset.data}
@@ -41,7 +46,7 @@ export default function BarsDataset(props) {
           },
         },
       ]}
-      series={dataset.series}
+      series={expensesSeries}
       {...chartSetting}
     />
   );

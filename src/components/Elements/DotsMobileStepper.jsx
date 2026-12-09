@@ -4,10 +4,12 @@ import MobileStepper from "@mui/material/MobileStepper";
 import Button from "@mui/material/Button";
 import KeyboardArrowLeft from "@mui/icons-material/KeyboardArrowLeft";
 import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
+import { ThemeContext } from "../../context/ThemeContext";
 
 export default function DotsMobileStepper(props) {
   const { data } = props;
-
+  const { theme: themeMode } = React.useContext(ThemeContext);
+  console.log("themeMode", themeMode);
   const theme = useTheme();
   const [activeStep, setActiveStep] = React.useState(0);
 
@@ -32,7 +34,7 @@ export default function DotsMobileStepper(props) {
             backgroundColor: "darkgray",
           },
           "& .MuiMobileStepper-dotActive": {
-            backgroundColor: "#299D91",
+            backgroundColor: themeMode.color,
           },
         }}
         nextButton={
