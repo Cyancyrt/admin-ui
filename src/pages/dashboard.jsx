@@ -19,7 +19,7 @@ function dashboard() {
   return (
     <>
       <MainLayout>
-        <div className="grid sm:grid-cols-12 sm:grid-rows-3 gap-6 h-full">
+        <div className="grid sm:grid-cols-12 sm:max-md:grid-rows-3 auto-rows-auto gap-6 min-h-full">
           <div className="sm:col-span-4">
             <CardBalance data={balances} />
           </div>
