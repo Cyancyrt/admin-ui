@@ -4,12 +4,12 @@ import CheckBox from "../elements/CheckBox";
 import Button from "../elements/Button";
 import { Link } from "react-router-dom";
 
-function FormSignIn() {
+function FormSignIn({ onSubmit }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log(email + password);
+    onSubmit(email, password);
   };
   return (
     <>
