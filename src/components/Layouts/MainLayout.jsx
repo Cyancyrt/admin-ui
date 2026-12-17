@@ -5,6 +5,7 @@ import NotificationAddIcon from "@mui/icons-material/NotificationAdd";
 import Icon from "../Elements/Icon";
 import { NavLink } from "react-router-dom";
 import { ThemeContext } from "../../context/ThemeContext";
+import { AuthContext } from "../../context/AuthContext";
 
 function MainLayout(props) {
   const { children } = props;
@@ -31,7 +32,8 @@ function MainLayout(props) {
     { id: 6, name: "Goals", icon: <Icon.Goal />, link: "/goal" },
     { id: 7, name: "Settings", icon: <Icon.Setting />, link: "/setting" },
   ];
-
+  const { user } = useContext(AuthContext);
+  console.log(user);
   return (
     <div className={`flex min-h-screen ${theme.name}`}>
       <aside className="bg-defaultBlack w-28 sm:w-64 shrink-0 text-special-bg2 flex flex-col justify-between px-4 sm:px-7 py-12">
@@ -83,7 +85,7 @@ function MainLayout(props) {
           <div className="flex justify-center sm:justify-between items-center">
             <div>Avatar</div>
             <div className="hidden sm:block">
-              Username
+              {user?.name || "User"}
               <br />
               View Profile
             </div>
@@ -98,7 +100,9 @@ function MainLayout(props) {
       <div className="bg-special-mainBg flex flex-1 flex-col flex-warp min-w-0">
         <header className="border-b border-gray-05 px-6 py-7 flex justify-between items-center">
           <div className="flex items-center gap-3">
-            <div className="font-bold text-2xl me-6">Username</div>
+            <div className="font-bold text-2xl me-6">
+              {user?.name || "User"}
+            </div>
             <div className="text-gray-03 flex">
               <Icon.ChevronRight size={20} className="me-2" />
               <div className="text-gray-03 hidden sm:block">May 19, 2023</div>

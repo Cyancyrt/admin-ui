@@ -5,13 +5,14 @@ import CompositionExample from "../Elements/CompositionExample";
 
 function CardGoal(props) {
   const { data } = props;
-  const chartValue =
-    data.targetAmount > 0
-      ? Math.min(
-          100,
-          Math.max(0, (data.presentAmount / data.targetAmount) * 100),
-        )
-      : 0;
+  // const chartValue =
+  //   data.targetAmount > 0
+  //     ? Math.min(
+  //         100,
+  //         Math.max(0, (data.presentAmount / data.targetAmount) * 100),
+  //       )
+  //     : 0;
+  const chartValue = (data.present_amount / data.target_amount) * 100;
   return (
     <>
       <Card
@@ -21,7 +22,7 @@ function CardGoal(props) {
             <div className="flex justify-between items-center">
               <div className="flex">
                 <span className="text-2xl font-bold me-4">
-                  ${data.targetAmount}
+                  ${data.target_amount}
                 </span>
                 <div className="p-2 bg-gray-05 text-gray-01 rounded-md box-border">
                   <Icon.Edit size={16} />
@@ -37,7 +38,7 @@ function CardGoal(props) {
                   <div className="ms-2">
                     <div>Target Achieved</div>
                     <div className="font-bold text-xl text-black">
-                      ${data.presentAmount}
+                      ${data.present_amount}
                     </div>
                   </div>
                 </div>
@@ -46,7 +47,7 @@ function CardGoal(props) {
                   <div className="ms-2">
                     <div>This Month Target</div>
                     <div className="font-bold text-xl text-black">
-                      ${data.targetAmount}
+                      ${data.target_amount}
                     </div>
                   </div>
                 </div>
@@ -57,11 +58,11 @@ function CardGoal(props) {
                   <span className="text-gray-03">$0</span>
 
                   <span className="font-bold text-2xl">
-                    {data.presentAmount / 1000}K
+                    {data.present_amount / 1000}K
                   </span>
 
                   <span className="text-gray-03">
-                    ${data.targetAmount / 1000}K
+                    ${data.target_amount / 1000}K
                   </span>
                 </div>
                 <div className="mt-2">Target vs Achievement</div>

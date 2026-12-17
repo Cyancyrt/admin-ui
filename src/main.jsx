@@ -6,11 +6,14 @@ import "./index.css";
 // import Form from "./latihan/Form.jsx";
 import App from "./App.jsx";
 import { ThemeContextProvider } from "./context/ThemeContext.jsx";
+import { AuthContextProvider } from "./context/AuthContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <ThemeContextProvider>
-      <App />
-    </ThemeContextProvider>
+    <AuthContextProvider>
+      <ThemeContextProvider>
+        <App />
+      </ThemeContextProvider>
+    </AuthContextProvider>
   </StrictMode>,
 );
