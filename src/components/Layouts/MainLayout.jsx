@@ -6,6 +6,7 @@ import Icon from "../Elements/Icon";
 import { NavLink } from "react-router-dom";
 import { ThemeContext } from "../../context/ThemeContext";
 import { AuthContext } from "../../context/AuthContext";
+import { logoutService } from "../../services/authService";
 
 function MainLayout(props) {
   const { children } = props;
@@ -32,8 +33,18 @@ function MainLayout(props) {
     { id: 6, name: "Goals", icon: <Icon.Goal />, link: "/goal" },
     { id: 7, name: "Settings", icon: <Icon.Setting />, link: "/setting" },
   ];
-  const { user } = useContext(AuthContext);
-  console.log(user);
+  const { user, logout } = useContext(AuthContext);
+  const handleLogout = async () => {
+    try {
+      await logoutService();
+      logout();
+    } catch (err) {
+      console.error(err);
+      if (err.status === 401) {
+        logout();
+      }
+    }
+  };
   return (
     <div className={`flex min-h-screen ${theme.name}`}>
       <aside className="bg-defaultBlack w-28 sm:w-64 shrink-0 text-special-bg2 flex flex-col justify-between px-4 sm:px-7 py-12">
@@ -73,14 +84,14 @@ function MainLayout(props) {
           </div>
         </div>
         <div>
-          <NavLink to="/login">
+          <div onClick={handleLogout} className="cursor-pointer">
             <div className="flex items-center bg-special-bg3 text-white px-4 py-3 rounded-md">
               <div className="mx-auto sm:mx-0 text-primary">
                 <Icon.Logout />
               </div>
               <div className="ms-3 hidden sm:block">Logout</div>
             </div>
-          </NavLink>
+          </div>
           <div className="border-b my-5 border-special-bg"></div>
           <div className="flex justify-center sm:justify-between items-center">
             <div>Avatar</div>
