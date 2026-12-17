@@ -1,0 +1,27 @@
+### login
+POST https://jwt-auth-eight-neon.vercel.app/login
+Content-Type: application/json
+
+{
+  "email": "111202315022@mhs.dinus.ac.id",
+  "password": "123456"
+}
+
+### logout
+POST https://jwt-auth-eight-neon.vercel.app/logout
+Authorization: Bearer REFRESH_TOKEN
+
+### get goals
+GET https://jwt-auth-eight-neon.vercel.app/goals
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjI5OSwibmFtZSI6IkRBTkVORFJBIiwiZW1haWwiOiIxMTEyMDIzMTUwMjJAbWhzLmRpbnVzLmFjLmlkIiwiaWF0IjoxNzk3MzkxMTUwLCJleHAiOjE3OTc0Nzc1NTB9.stVT4Phlz1v8Rl7TUZte0eVNSKPklRhEB_mQJSejJoM
+Content-Type: application/json
+
+### post goals
+POST https://jwt-auth-eight-neon.vercel.app/goals
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjI5OSwibmFtZSI6IkRBTkVORFJBIiwiZW1haWwiOiIxMTEyMDIzMTUwMjJAbWhzLmRpbnVzLmFjLmlkIiwiaWF0IjoxNzk3MzkxMTUwLCJleHAiOjE3OTc0Nzc1NTB9.stVT4Phlz1v8Rl7TUZte0eVNSKPklRhEB_mQJSejJoM
+Content-Type: application/json
+
+{
+  "target_amount": 200000000000,
+  "present_amount": 2100
+}
